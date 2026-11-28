@@ -150,6 +150,7 @@ $('#cl').onclick=()=>{sel.clear();Q='';foc=null;$('#q').value='';paint()};
 $('#th').onclick=()=>{const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dk?'light':'dark'};
 paint();
 </script>
+  <script type="application/json" id="pd" data-k>[{"id":"s2","t":"Why I map repositories by tag","d":"2026-11-24","g":["tooling","notes"],"b":"A flat list hides how projects relate. Plotting each repository between its tags shows the clusters at a glance.\n\nThe same tags drive the filters, so the map and the list never disagree."},{"id":"s1","t":"Hello from my-typing","d":"2026-11-20","g":["notes"],"b":"This is my offline notebook. Everything I type is saved in the browser, so I can write on a train with no signal.\n\nOnce a post is ready, I publish it so everyone can read it."}]</script>
 <script data-k>
 (()=>{
 const KEY='mytyping.v1',DK='mytyping.draft',today=()=>new Date().toISOString().slice(0,10);
