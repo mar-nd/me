@@ -203,4 +203,13 @@ c.querySelectorAll('details').forEach(d=>d.removeAttribute('open'));
 c.querySelector('#pd').textContent=JSON.stringify(PUB).replace(/</g,'\\u003c');
 return '<!doctype html>\n'+c.outerHTML}
 async function pub(mut){
-const snap=[JSON.stringify(PUB),JSON.stringify(LP)];msg('Publis
+const snap=[JSON.stringify(PUB),JSON.stringify(LP)];msg('Publishing…');
+try{mut();wr(KEY,LP);await ART.publish(build());msg('Published. The page is reloading.')}
+catch(e){PUB=JSON.parse(snap[0]);LP=JSON.parse(snap[1]);wr(KEY,LP);const c=e&&e.code;msg(c==='not_writer'||c==='not_granted'?'Only the page owner can publish.':c==='conflict'?'The page changed elsewhere. Reload and try again.':'Could not publish. Nothing changed.')}
+draw()}
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;ART=await c.use('artifact');if(!ART)return;const u=await c.use('user');CAN=!!(u&&await u.canEdit());if(CAN)draw()}catch(e){}})();
+const net=()=>{$('#net').textContent=navigator.onLine?'online.':'offline, and everything here still works.'};
+addEventListener('online',net);addEventListener('offline',net);net();draw();
+})();
+</script></body></html>
+
