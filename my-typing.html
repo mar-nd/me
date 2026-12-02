@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>my-typing | Mar. Andre</title>
+<meta name="description" content="An offline blog: type posts that are saved in your browser, no connection needed.">
+<link rel="canonical" href="https://mar-nd.github.io/me/my-typing.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="my-typing | Mar. Andre">
+<meta property="og:description" content="An offline blog: type posts that are saved in your browser, no connection needed.">
+<meta property="og:url" content="https://mar-nd.github.io/me/my-typing.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="w">
+<header><a class="brand" href="index.html">Mar. Andre</a><nav id="nv" aria-label="Main"><a href="projects.html">projects</a><a href="articles.html">articles</a><a href="my-typing.html" aria-current="page">my-typing</a><a href="about.html">about</a><a href="contact.html">contact</a></nav><span class="hb"><button id="th">theme</button><button class="menu" id="mn" aria-expanded="false" aria-controls="nv">menu</button></span></header>
+<main id="main">
+<section id="typing"><h1>my-typing</h1><p class="sub">Posts marked online are public. Anything you type here stays on your own device and works offline. You are <span id="net"></span></p>
+<div class="ed" id="ed"><input id="bt" placeholder="title" aria-label="Post title"><textarea id="bb" rows="6" placeholder="Start typing. Blank lines make paragraphs. Your draft is kept as you go." aria-label="Post body"></textarea><input id="bg" placeholder="tags, separated by commas" aria-label="Post tags"><div class="bar"><button id="bs">save post</button><button id="bn">new</button><span id="bm" class="sub" aria-live="polite"></span></div></div>
+<div class="chips" id="bf"></div><ul id="posts"></ul>
+<details><summary>backup</summary><textarea id="bk" aria-label="Backup JSON" placeholder="Export fills this box. Paste an export here to import it."></textarea><div class="bar"><button id="be">export</button><button id="bi">import</button></div><p class="sub">Owner: to publish a post, export it, copy its entry into <code>posts.json</code>, then commit.</p></details></section>
+</main>
+<footer>Built with Anonymous &copy; 2018 - 2026. All rights reserved.<br>This is my personal website. The views expressed on these pages are mine alone.</footer>
+</div>
+<script src="site.js"></script>
+<!-- Fallback copy of posts.json, used only if posts.json cannot load (for example when index.html is opened straight from disk). Keep in sync or set to []. -->
+<script type="application/json" id="posts-fallback">[{"id":"why-i-map-repositories-by-tag","t":"Why I map repositories by tag","d":"2026-11-24","k":"article","g":["tooling","notes"],"b":"A flat list hides how projects relate. Plotting each repository between its tags shows the clusters at a glance.\n\nThe same tags drive the filters, so the map and the list never disagree."},{"id":"repo-atlas-demo","t":"Repo Atlas, a tag map of my repositories","d":"2026-11-28","k":"demo","g":["tooling","web","data"],"b":"Repo Atlas reads my public repositories from GitHub and plots each one between its topics.\n\n![Tag map of repositories](images/tag-map.svg)\n\n## How it works\n\nEach repository is a dot. **Shared tags** pull dots together. See the [source on GitHub](https://github.com/mar-nd).\n\nTap a tag to filter the map and the list together."},{"id":"hello-from-my-typing","t":"Hello from my-typing","d":"2026-11-20","k":"article","g":["notes"],"b":"This is my offline notebook. Everything I type is saved in the browser, so I can write on a train with no signal.\n\nOnce a post is ready, I publish it so everyone can read it."}]</script>
+<script>
+(()=>{
+const KEY='mytyping.v1',DK='mytyping.draft',today=()=>new Date().toISOString().slice(0,10);
+const rd=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const valid=p=>p&&typeof p.id==='string'&&typeof p.t==='string'&&typeof p.b==='string'&&typeof p.d==='string'&&Array.isArray(p.g);
+let LP=rd(KEY,[]);LP=Array.isArray(LP)?LP.filter(valid):[];
+let PUB=[],PFAIL=false;
+let bf=null,eid=null,dz=null;const open=new Set();
+const G=s=>[...new Set(s.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean))].slice(0,6);
+const wc=s=>(s.trim().match(/\S+/g)||[]).length,msg=s=>{$('#bm').textContent=s};
+const reset=()=>{eid=null;['#bt','#bb','#bg'].forEach(s=>{$(s).value=''});$('#bs').textContent='save post';try{localStorage.removeItem(DK)}catch(e){}};
+function draw(){
+const all=[...LP.map(p=>({...p,l:1})),...PUB].sort((a,b)=>b.d.localeCompare(a.d)),tc={};
+all.forEach(p=>p.g.forEach(g=>{tc[g]=(tc[g]||0)+1}));
+$('#bf').innerHTML=Object.keys(tc).sort().map(g=>`<button class="t" data-bt="${E(g)}" aria-pressed="${bf===g}">${E(g)} ${tc[g]}</button>`).join('')+(PFAIL?'<span class="sub">Published posts could not be loaded right now.</span>':'');
+const v=all.filter(p=>!bf||p.g.includes(bf));
+$('#posts').innerHTML=v.length?v.map(p=>{const o=open.has(p.id),T=p.b.replace(/!\[([^\]]*)\]\([^)]*\)/g,'[image: $1]'),b=o||T.length<=180?T:T.slice(0,180).trimEnd()+'…';
+return `<li><button class="lk" data-x="${E(p.id)}" aria-expanded="${o}">${E(p.t)}</button><div class="m"><span>${E(p.d)}</span><span>${p.l?'on this device only':'online'}</span><span>${wc(p.b)} words</span></div><div class="pb">${E(b)}</div><div class="tags">${p.g.map(g=>`<button class="t" data-bt="${E(g)}" aria-pressed="${bf===g}">${E(g)}</button>`).join('')}${p.l?`<button class="t" data-ed="${E(p.id)}">edit</button><button class="t" data-del="${E(p.id)}">${dz===p.id?'sure?':'delete'}</button>`:''}</div></li>`}).join(''):'<li>No posts with this tag yet.</li>'}
+$('#typing').addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(!d.del)dz=null;
+if(d.bt!==undefined)bf=bf===d.bt?null:d.bt;
+else if(d.x){open.has(d.x)?open.delete(d.x):open.add(d.x)}
+else if(d.ed){const p=LP.find(p=>p.id===d.ed);if(p){eid=p.id;$('#bt').value=p.t;$('#bb').value=p.b;$('#bg').value=p.g.join(', ');$('#bs').textContent='update post';msg('Editing. Saving updates this post.');$('#ed').scrollIntoView({block:'center'})}}
+else if(d.del){if(dz===d.del){LP=LP.filter(p=>p.id!==d.del);dz=null;if(eid===d.del)reset();wr(KEY,LP)}else dz=d.del}
+else return;
+draw()});
+$('#bs').onclick=()=>{const t=$('#bt').value.trim(),b=$('#bb').value.trim();if(!b){msg('Write something in the body first.');return}
+const g=G($('#bg').value),p=eid&&LP.find(x=>x.id===eid);
+if(p){p.t=t||'untitled';p.b=b;p.g=g}else LP.unshift({id:'l'+Date.now(),t:t||'untitled',b,g,d:today()});
+const ok=wr(KEY,LP);reset();msg(ok?'Saved on this device.':'Storage is blocked in this browser, so this post disappears when you close the page.');draw()};
+$('#bn').onclick=()=>{reset();msg('Cleared.')};
+const dr=()=>{const w=wc($('#bb').value);if(!eid)wr(DK,{t:$('#bt').value,b:$('#bb').value,g:$('#bg').value});msg(w+' words'+(eid?'':', draft kept on this device'))};
+['#bt','#bb','#bg'].forEach(s=>$(s).addEventListener('input',dr));
+const D=rd(DK,null);if(D&&typeof D==='object'){$('#bt').value=String(D.t||'');$('#bb').value=String(D.b||'');$('#bg').value=String(D.g||'')}
+$('#be').onclick=()=>{const s=JSON.stringify(LP,null,1);$('#bk').value=s;try{navigator.clipboard.writeText(s).catch(()=>{})}catch(e){}msg('Exported to the box. Copy it somewhere safe.')};
+$('#bi').onclick=()=>{try{const a=JSON.parse($('#bk').value);if(!Array.isArray(a))throw 0;let n=0;a.forEach(p=>{if(valid(p)&&!LP.some(x=>x.id===p.id)){LP.push({id:p.id,t:p.t,b:p.b,g:p.g.map(String).slice(0,6),d:p.d});n++}});wr(KEY,LP);msg(n+' posts imported.');draw()}catch(e){msg('Paste a JSON export into the box first.')}};
+const net=()=>{$('#net').textContent=navigator.onLine?'online.':'offline, and everything here still works.'};
+addEventListener('online',net);addEventListener('offline',net);net();draw();
+loadPosts().then(a=>{PFAIL=!a;PUB=a||[];draw()});
+async function loadPosts(){
+const K='posts.cache',good=a=>Array.isArray(a)?a.filter(valid):null;
+try{const r=await fetch('posts.json',{cache:'no-cache',signal:typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(8000):undefined});if(!r.ok)throw 0;const l=good(await r.json());if(!l)throw 0;wr(K,l);return l}
+catch(e){const c=good(rd(K,null));if(c)return c;try{return good(JSON.parse($('#posts-fallback').textContent))}catch(_){return null}}}
+})();
+</script>
+</body></html>
+  
