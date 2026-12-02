@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+  xmlns:content="http://purl.org"
+  xmlns:atom="http://w3.org">
+  <channel>
+    <title>Mar. Andre — My-typing</title>
+    <link>https://github.io</link>
+    <description>Notes and posts by Mar. Andre on fast tools, secure systems, and clear docs.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 02 Dec 2026 14:56:00 +0000</lastBuildDate>
+    <atom:link href="https://github.iofeed.xml" rel="self" type="application/rss+xml" />
+
+    
+    <item>
+      <title>Core Data Science &amp; Statistics Beyond SQL</title>
+      <link>https://github.io#my-typing</link>
+      <guid isPermaLink="false">mar-nd-me-post-001</guid>
+      <pubDate>Wed, 02 Dec 2026 14:56:00 +0000</pubDate>
+      <description><![CDATA[Advancing from an intermediate analyst to a deeper practitioner of statistics and data science requires shifting from aggregating historical observations to explicitly modeling uncertainty, causal mechanisms, and estimator behavior.]]></description>
+      <content:encoded><![CDATA[
+        <p>Data analysts eventually encounter a methodological ceiling. Writing optimized SQL, building automated dashboards, running standard t-tests, and fitting default machine learning estimators are well-established workflows. However, when stakeholders ask why a metric shifted, whether an unrandomized intervention produced a genuine lift, or how much variance surrounds a noisy forecast, descriptive analytics reaches its limit.</p>
+
+        <p>Advancing from an intermediate analyst to a deeper practitioner of statistics and data science requires shifting from aggregating historical observations to explicitly modeling uncertainty, causal mechanisms, and estimator behavior. Below are the four foundational pillars that underpin this transition.</p>
+
+        <h2>1. Distributional Thinking and Uncertainty Quantification</h2>
+        <p>Point estimates hide risk. Moving beyond SQL aggregations means treating metrics as realizations of underlying probability distributions rather than fixed truths.</p>
+        <ul>
+          <li><strong>Beyond Averages:</strong> Model full conditional distributions, quantiles, and tail behavior instead of relying solely on sample means.</li>
+          <li><strong>Interval Estimation:</strong> Use non-parametric bootstrapping, Bayesian credible intervals, and conformal prediction to communicate plausible ranges around forecasts and KPIs.</li>
+          <li><strong>Hierarchical Pooling:</strong> Apply partial pooling (multilevel models) to stabilize noisy estimates in low-sample segments without discarding group-level variation.</li>
+        </ul>
+
+        <h2>2. Causal Inference in Observational Settings</h2>
+        <p>Correlation answers what happened together; causal inference answers what happens when you intervene. When randomized controlled trials are impossible or unethical, structure must replace randomization.</p>
+        <ul>
+          <li><strong>Causal Identification:</strong> Map domain assumptions explicitly using Directed Acyclic Graphs (DAGs) to separate confounders from colliders and mediators.</li>
+          <li><strong>Quasi-Experimental Designs:</strong> Estimate treatment effects from observational logs using Difference-in-Differences (DiD), Regression Discontinuity (RDD), Instrumental Variables (IV), and synthetic controls.</li>
+          <li><strong>Sensitivity Analysis:</strong> Quantify how strong an unmeasured confounder would need to be to overturn a causal conclusion.</li>
+        </ul>
+
+        <h2>3. Generative and Mechanistic Modeling</h2>
+        <p>Black-box estimators optimize predictive accuracy on static distributions, whereas generative models encode how the data was actually produced.</p>
+        <ul>
+          <li><strong>Data-Generating Processes (DGPs):</strong> Specify likelihoods, latent states, and domain constraints directly rather than forcing every problem into a tabular classifier.</li>
+          <li><strong>Simulation and Counterfactuals:</strong> Simulate synthetic outcomes under alternative business rules or system loads before deploying changes to production.</li>
+          <li><strong>Regularization as Prior Knowledge:</strong> Treat penalties and priors as explicit structural assumptions that prevent overfitting in high-dimensional or sparse regimes.</li>
+        </ul>
+
+        <h2>4. Estimator Behavior, Diagnostics, and Robustness</h2>
+        <p>Every model makes asymptotic and structural assumptions that break down in production data—skewed rewards, heavy tails, censoring, and feedback loops.</p>
+        <ul>
+          <li><strong>Bias-Variance and Consistency:</strong> Understand when an estimator is biased, inconsistent, or high-variance under small samples or violated independence assumptions.</li>
+          <li><strong>Residual and Posterior Predictive Checks:</strong> Diagnose misspecification systematically by comparing simulated data from the fitted model against observed reality.</li>
+          <li><strong>Robust Inference:</strong> Guard against outliers, heteroskedasticity, and clustered errors using sandwich estimators, M-estimators, and rank-based methods.</li>
+        </ul>
+      ]]></content:encoded>
+    </item>
+    
+
+  </channel>
+</rss>
