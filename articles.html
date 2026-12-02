@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Articles | Mar. Andre</title>
+<meta name="description" content="Articles by Mar. Andre on fast tools, secure systems and clear docs.">
+<link rel="canonical" href="https://mar-nd.github.io/me/articles.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Articles | Mar. Andre">
+<meta property="og:description" content="Articles by Mar. Andre on fast tools, secure systems and clear docs.">
+<meta property="og:url" content="https://mar-nd.github.io/me/articles.html">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺</text></svg>">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="w">
+<header><a class="brand" href="index.html">Mar. Andre</a><nav id="nv" aria-label="Main"><a href="projects.html">projects</a><a href="articles.html" aria-current="page">articles</a><a href="my-typing.html">my-typing</a><a href="about.html">about</a><a href="contact.html">contact</a></nav><span class="hb"><button id="th">theme</button><button class="menu" id="mn" aria-expanded="false" aria-controls="nv">menu</button></span></header>
+<main id="main">
+<h1 id="h">articles</h1><div class="chips" id="fl"></div><ol id="ls"><li>Loading articles…</li></ol><article id="ar" hidden></article><noscript><p>Articles load with JavaScript.</p></noscript>
+</main>
+<footer>Built with Anonymous &copy; 2018 - 2026. All rights reserved.<br>This is my personal website. The views expressed on these pages are mine alone.</footer>
+</div>
+<script src="site.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const K='posts.cache',ok=p=>p&&typeof p.id==='string'&&typeof p.t==='string'&&typeof p.b==='string'&&typeof p.d==='string'&&Array.isArray(p.g);
+const cached=()=>{try{const a=JSON.parse(localStorage.getItem(K));return Array.isArray(a)?a.filter(ok):null}catch(e){return null}};
+const fmt=d=>{const x=new Date(d+'T00:00:00');return isNaN(x)?d:x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+async function load(){
+try{const r=await fetch('posts.json',{cache:'no-cache',signal:typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(8000):undefined});if(!r.ok)throw 0;const a=await r.json();if(!Array.isArray(a))throw 0;const l=a.filter(ok);try{localStorage.setItem(K,JSON.stringify(l))}catch(e){}return l}
+catch(e){return cached()}}
+const q=new URLSearchParams(location.search),pid=q.get('p');let P=[],sel=q.get('t');
+const row=p=>`<li><a class="e" href="articles.html?p=${encodeURIComponent(p.id)}"><span class="ti">${E(p.t)}</span><span class="m"><time datetime="${E(p.d)}">${E(fmt(p.d))}</time><span>${E(p.k||'article')}</span></span></a><div class="tags">${p.g.map(g=>`<button class="t" data-g="${E(g)}" aria-pressed="${sel===g}">${E(g)}</button>`).join('')}</div></li>`;
+function draw(){
+const c={};P.forEach(p=>[p.k||'article',...p.g].forEach(x=>{c[x]=(c[x]||0)+1}));
+$('#fl').innerHTML=Object.keys(c).sort().map(x=>`<button class="t" data-g="${E(x)}" aria-pressed="${sel===x}">${E(x)} ${c[x]}</button>`).join('');
+const v=P.filter(p=>!sel||p.g.includes(sel)||(p.k||'article')===sel).sort((a,b)=>b.d.localeCompare(a.d));
+$('#ls').innerHTML=v.length?v.map(row).join(''):'<li>No articles match.</li>'}
+const safe=u=>/^https:\/\//i.test(u)||/^(?![a-z][a-z0-9+.-]*:|\/\/)[^\s]+$/i.test(u);
+const inline=s=>E(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>safe(u)?`<a href="${u}">${t}</a>`:m).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+const block=x=>{const im=x.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+if(im&&safe(im[2]))return `<figure><img src="${E(im[2])}" alt="${E(im[1])}" loading="lazy">${im[1]?`<figcaption>${E(im[1])}</figcaption>`:''}</figure>`;
+const hd=x.match(/^(#{2,3}) (.+)$/);if(hd)return `<h${hd[1].length}>${inline(hd[2])}</h${hd[1].length}>`;
+return `<p>${inline(x).replace(/\n/g,'<br>')}</p>`};
+function show(p){
+document.title=p.t+' | Mar. Andre';$('link[rel=canonical]').href=location.origin+location.pathname+'?p='+encodeURIComponent(p.id);
+$('#h').textContent=p.t;$('#fl').hidden=true;$('#ls').hidden=true;$('#ar').hidden=false;
+$('#ar').innerHTML=`<p class="m"><time datetime="${E(p.d)}">${E(fmt(p.d))}</time><span>${E(p.k||'article')}</span></p><div class="body">${p.b.split(/\n{2,}/).map(x=>block(x.trim())).join('')}</div><div class="tags">${p.g.map(g=>`<a href="articles.html?t=${encodeURIComponent(g)}">${E(g)}</a>`).join(' ')}</div><p><a href="articles.html">Back to all articles</a></p>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;const g=b.dataset.g;sel=sel===g?null:g;history.replaceState(null,'',sel?'?t='+encodeURIComponent(sel):location.pathname);draw()});
+load().then(a=>{
+if(!a){$('#ls').innerHTML='<li>Could not load posts.json. Open the site through GitHub Pages or a local server.</li>';return}
+P=a;const p=pid&&P.find(x=>x.id===pid);
+if(pid){if(p)show(p);else{$('#h').textContent='not found';$('#ls').innerHTML='<li>That article does not exist. <a href="articles.html">See all articles</a>.</li>'}return}
+draw()});
+})();
+</script>
+</body></html>
