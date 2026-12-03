@@ -25,7 +25,7 @@ main{display:block;margin-top:36px}
 section{margin-top:44px}
 main>section:first-child{margin-top:0}
 h1{font-size:22px;line-height:1.25;margin:0 0 10px}
-h1::before{content:"$ ";color:var(--acc)}
+h1::before{content:"/. ";color:var(--acc)}
 h2{font-size:16px;margin:0 0 10px;color:var(--acc)}
 h2::before{content:"# ";color:var(--mut)}
 .hero{padding:24px 0 0}
@@ -89,7 +89,7 @@ svg{display:block;width:100%;height:auto}
 #info b{color:var(--fg)}
 @media(prefers-reduced-motion:no-preference){.rp,.ln{transition:fill-opacity .2s,stroke-opacity .2s}}
 
-/* article body */
+
 .body p{max-width:62ch;margin:0 0 12px}
 .body h2,.body h3{font-size:15px;margin:24px 0 8px}
 figure{margin:18px 0}
