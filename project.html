@@ -29,9 +29,8 @@
 </div>
 <script src="site.js"></script>
 <script>
-/* Repository schema: n=name, d=description, k=kind (tool/service/app/library/theme), f=framework, l=language, t=tags, s=stars, u=last update (YYYY-MM), url=optional link */
-const GH='mar-nd'; /* your GitHub username: repositories, stars and topics are read from GitHub */
-const REPOS=[]; /* add repositories that are not on GitHub here, using the schema above */
+const GH='mar-nd'; 
+const REPOS=[]; 
 const FW=['react','vue','svelte','angular','nextjs','nuxt','astro','django','flask','fastapi','express','nestjs','rails','laravel','spring','gin','tokio','axum','actix','clap','zola','tailwindcss','electron','flutter'];
 const kindOf=t=>t.includes('cli')?'tool':t.includes('api')?'service':t.includes('library')?'library':t.includes('theme')?'theme':t.includes('app')||t.includes('website')?'app':'project';
 const mapRepo=r=>{const tp=(r.topics||[]).map(x=>String(x).toLowerCase()),tg=(tp.length?tp:[r.language||'untagged']).slice(0,6).map(x=>String(x).toLowerCase().replace(/[^a-z0-9+#.-]+/g,'-')),fw=FW.find(x=>tp.includes(x))||'other';
@@ -47,7 +46,7 @@ let tags=[],P={};const CX=220,CY=200,R=135,cnt=t=>REPOS.filter(r=>r.t.includes(t
 function layout(){tags=[...new Set(REPOS.flatMap(r=>r.t))];P={};
 tags.sort((a,b)=>cnt(b)-cnt(a)||a.localeCompare(b));
 tags.forEach((t,i)=>{const a=i/tags.length*6.2832-1.5708;P[t]={x:CX+R*Math.cos(a),y:CY+R*Math.sin(a),c:Math.cos(a),s:Math.sin(a)}});
-/* each repo sits at the centre of its tags, so shared tags pull repos together */
+
 REPOS.forEach((r,i)=>{const mx=r.t.reduce((a,t)=>a+P[t].x,0)/r.t.length,my=r.t.reduce((a,t)=>a+P[t].y,0)/r.t.length;
 r.x=CX+(mx-CX)*.8+Math.sin(i*7.3)*8;r.y=CY+(my-CY)*.8+Math.cos(i*5.1)*8;r.r=Math.min(11,4+Math.sqrt(r.s)/4)});
 for(let k=0;k<60;k++)for(const a of REPOS)for(const b of REPOS){if(a===b)continue;const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||.1,m=a.r+b.r+3;if(d<m){const f=(m-d)/4/d;a.x+=dx*f;a.y+=dy*f}}
