@@ -20,7 +20,7 @@
       "web",
       "data"
     ],
-    "b": "Repo Atlas reads my public repositories from GitHub and plots each one between its topics.\n\n![Tag map of repositories](images/tag-map.svg)\n\n## How it works\n\nEach repository is a dot. **Shared tags** pull dots together. See the [source on GitHub](https://github.com/mar-nd).\n\nTap a tag to filter the map and the list together."
+    "b": "Repo Atlas reads my public repositories from GitHub and plots each one between its topics.\n\n![Tag map of repositories](images/tag-map.svg)\n\n## How it works\n\nEach repository is a dot. **Shared tags** pull dots together. See the [source on GitHub] \n\nTap a tag to filter the map and the list together."
   },
   {
     "id": "hello-from-my-typing",
