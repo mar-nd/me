@@ -29,57 +29,7 @@
 </div>
 <script src="site.js"></script>
 <script>
-const GH='mar-nd'; 
-const REPOS=[]; 
-const FW=['react','vue','svelte','angular','nextjs','nuxt','astro','django','flask','fastapi','express','nestjs','rails','laravel','spring','gin','tokio','axum','actix','clap','zola','tailwindcss','electron','flutter'];
-const kindOf=t=>t.includes('cli')?'tool':t.includes('api')?'service':t.includes('library')?'library':t.includes('theme')?'theme':t.includes('app')||t.includes('website')?'app':'project';
-const mapRepo=r=>{const tp=(r.topics||[]).map(x=>String(x).toLowerCase()),tg=(tp.length?tp:[r.language||'untagged']).slice(0,6).map(x=>String(x).toLowerCase().replace(/[^a-z0-9+#.-]+/g,'-')),fw=FW.find(x=>tp.includes(x))||'other';
-return{n:r.name,d:r.description||'No description yet.',k:kindOf(tp),f:fw[0].toUpperCase()+fw.slice(1),l:r.language||'Other',t:tg,s:r.stargazers_count||0,u:(r.pushed_at||'').slice(0,7),url:/^https:\/\//.test(r.html_url||'')?r.html_url:''}};
-async function loadRepos(){
-const K='gh.repos.'+GH,rdC=()=>{try{return JSON.parse(localStorage.getItem(K)||'null')}catch(e){return null}};
-const c=rdC();let list=c&&Date.now()-c.t<36e5?c.list:null;
-if(!list){try{const res=await fetch('https://api.github.com/users/'+GH+'/repos?per_page=100&sort=pushed',{signal:typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(8000):undefined});if(!res.ok)throw 0;list=(await res.json()).filter(r=>!r.fork).map(mapRepo);try{localStorage.setItem(K,JSON.stringify({t:Date.now(),list}))}catch(e){}}catch(e){list=c?c.list:null}}
-if(!Array.isArray(list)){REPOS.push({n:'All repositories',d:'The list could not be loaded right now. Browse everything on GitHub.',k:'link',f:'GitHub',l:'GitHub',t:['github'],s:0,u:'',url:'https://github.com/'+GH});return false}
-REPOS.push(...list);return true}
 
-let tags=[],P={};const CX=220,CY=200,R=135,cnt=t=>REPOS.filter(r=>r.t.includes(t)).length;
-function layout(){tags=[...new Set(REPOS.flatMap(r=>r.t))];P={};
-tags.sort((a,b)=>cnt(b)-cnt(a)||a.localeCompare(b));
-tags.forEach((t,i)=>{const a=i/tags.length*6.2832-1.5708;P[t]={x:CX+R*Math.cos(a),y:CY+R*Math.sin(a),c:Math.cos(a),s:Math.sin(a)}});
-
-REPOS.forEach((r,i)=>{const mx=r.t.reduce((a,t)=>a+P[t].x,0)/r.t.length,my=r.t.reduce((a,t)=>a+P[t].y,0)/r.t.length;
-r.x=CX+(mx-CX)*.8+Math.sin(i*7.3)*8;r.y=CY+(my-CY)*.8+Math.cos(i*5.1)*8;r.r=Math.min(11,4+Math.sqrt(r.s)/4)});
-for(let k=0;k<60;k++)for(const a of REPOS)for(const b of REPOS){if(a===b)continue;const dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy)||.1,m=a.r+b.r+3;if(d<m){const f=(m-d)/4/d;a.x+=dx*f;a.y+=dy*f}}
-$('#svg').innerHTML=
-REPOS.map((r,i)=>r.t.map(t=>`<line class="ln" data-i="${i}" data-g="${t}" x1="${r.x}" y1="${r.y}" x2="${P[t].x}" y2="${P[t].y}"/>`).join('')).join('')+
-tags.map(t=>{const p=P[t],a=p.c>.3?'start':p.c<-.3?'end':'middle';return `<g class="tg" data-t="${t}"><circle cx="${p.x}" cy="${p.y}" r="5"/><text x="${CX+(R+12)*p.c}" y="${CY+(R+12)*p.s+4}" text-anchor="${a}">${t}</text></g>`}).join('')+
-REPOS.map((r,i)=>`<circle class="rp" data-i="${i}" cx="${r.x}" cy="${r.y}" r="${r.r}"/>`).join('');}
-
-let sel=new Set(),mode='all',Q='',so='s',gb='',foc=null,LOAD='Loading repositories from GitHub\u2026';
-const ok=r=>{const s=[...sel];if(s.length&&!(mode==='all'?s.every(t=>r.t.includes(t)):s.some(t=>r.t.includes(t))))return false;const q=Q.toLowerCase();return !q||(r.n+' '+r.d+' '+r.f+' '+r.k+' '+r.l+' '+r.t.join(' ')).toLowerCase().includes(q)};
-const tb=t=>`<button class="t" data-t="${t}" aria-pressed="${sel.has(t)}">${t}</button>`;
-function paint(){
-const m=REPOS.map(ok),live=t=>mode==='all'?REPOS.filter((r,i)=>m[i]&&r.t.includes(t)).length:cnt(t);
-const L=REPOS.map((r,i)=>i).filter(i=>m[i]).sort((a,b)=>(gb?REPOS[a][gb].localeCompare(REPOS[b][gb]):0)||(so==='s'?REPOS[b].s-REPOS[a].s:so==='u'?REPOS[b].u.localeCompare(REPOS[a].u):REPOS[a].n.localeCompare(REPOS[b].n)));
-document.querySelectorAll('.rp').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('off',!m[i]);e.classList.toggle('f',i===foc)});
-document.querySelectorAll('.ln').forEach(e=>{const i=+e.dataset.i;e.classList.toggle('off',!m[i]);e.classList.toggle('hot',i===foc||(m[i]&&sel.has(e.dataset.g)))});
-document.querySelectorAll('.tg').forEach(e=>{const t=e.dataset.t;e.classList.toggle('on',sel.has(t));e.classList.toggle('dim',!sel.has(t)&&!live(t))});
-$('#chips').innerHTML=tags.map(t=>`<button class="t" data-t="${t}" aria-pressed="${sel.has(t)}"${!sel.has(t)&&!live(t)?' disabled':''}>${t} ${live(t)}</button>`).join('');
-$('#cnt').textContent=LOAD||`${L.length} of ${REPOS.length} repositories, ${L.reduce((a,i)=>a+REPOS[i].s,0)} stars`;
-$('#info').innerHTML=foc===null?'Tap a tag to filter the map. Tap a dot to inspect a repository.':`<b>${E(REPOS[foc].n)}</b> is a ${REPOS[foc].k} built with ${E(REPOS[foc].f)}, tagged ${REPOS[foc].t.join(', ')}. ${E(REPOS[foc].d)}.`;
-let pg=null;$('#list').innerHTML=L.length?L.map(i=>{const r=REPOS[i],gk=gb?r[gb]:'',h=gb&&gk!==pg?(pg=gk,`<li class="gh">${E(gk)}</li>`):'';return h+ `<li class="${i===foc?'f':''}"><b>${r.url?`<a href="${E(r.url)}">${E(r.n)}</a>`:E(r.n)}</b><div class="m"><span>${E(r.l)}</span><span>${E(r.f)}</span><span>${E(r.k)}</span><span>★ ${r.s}</span><span>${r.u}</span></div><div>${E(r.d)}</div><div class="tags">${r.t.map(tb).join('')}</div></li>`}).join(''):'<li>No repositories match. Clear the filters or try another search.</li>';
-}
-document.addEventListener('click',e=>{
-const t=e.target.closest('[data-t]');
-if(t){if(t.disabled||t.classList.contains('dim'))return;const k=t.dataset.t;sel.has(k)?sel.delete(k):sel.add(k);paint();return}
-const d=e.target.closest('.rp');if(d){const i=+d.dataset.i;foc=foc===i?null:i;paint()}});
-$('#q').oninput=e=>{Q=e.target.value;paint()};
-$('#so').onchange=e=>{so=e.target.value;paint()};
-$('#gb').onchange=e=>{gb=e.target.value;paint()};
-$('#md').onclick=()=>{mode=mode==='all'?'any':'all';$('#md').textContent='match: '+mode;paint()};
-$('#cl').onclick=()=>{sel.clear();Q='';foc=null;$('#q').value='';paint()};
-layout();paint();
-loadRepos().then(ok=>{LOAD=ok?(REPOS.length?'':'No public repositories found for '+GH+'.'):'Could not load repositories from GitHub right now. Try again later.';layout();paint()});
 </script>
 </body></html>
   
