@@ -1,0 +1,35 @@
+[
+  {
+    "id": "why-i-map-repositories-by-tag",
+    "t": "Why I map repositories by tag",
+    "d": "2026-11-24",
+    "k": "article",
+    "g": [
+      "tooling",
+      "notes"
+    ],
+    "b": "A flat list hides how projects relate. Plotting each repository between its tags shows the clusters at a glance.\n\nThe same tags drive the filters, so the map and the list never disagree."
+  },
+  {
+    "id": "repo-atlas-demo",
+    "t": "Repo Atlas, a tag map of my repositories",
+    "d": "2026-11-28",
+    "k": "demo",
+    "g": [
+      "tooling",
+      "web",
+      "data"
+    ],
+    "b": "Repo Atlas reads my public repositories from GitHub and plots each one between its topics.\n\n![Tag map of repositories](images/tag-map.svg)\n\n## How it works\n\nEach repository is a dot. **Shared tags** pull dots together. See the [source on GitHub](https://github.com/mar-nd).\n\nTap a tag to filter the map and the list together."
+  },
+  {
+    "id": "hello-from-my-typing",
+    "t": "Hello from my-typing",
+    "d": "2026-11-20",
+    "k": "article",
+    "g": [
+      "notes"
+    ],
+    "b": "This is my offline notebook. Everything I type is saved in the browser, so I can write on a train with no signal.\n\nOnce a post is ready, I publish it so everyone can read it."
+  }
+]
